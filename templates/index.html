@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Hotel Website</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f7fb; color: #222; }
+      header { background: #2c6fa8; color: #fff; padding: 24px 16px; text-align: center; }
+      main { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+      .hotel-info, .booking, .bookings { background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); margin-bottom: 24px; padding: 24px; }
+      h1, h2 { margin-top: 0; }
+      .rooms { display: grid; gap: 16px; }
+      .room { border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; }
+      .room strong { display: block; font-size: 1.1rem; margin-bottom: 6px; }
+      .room span { color: #2c6fa8; font-weight: bold; }
+      form { display: grid; gap: 14px; }
+      label { display: grid; gap: 6px; font-weight: 600; }
+      input, select, button { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+      button { background: #2c6fa8; color: #fff; border: none; cursor: pointer; }
+      button:hover { background: #245d8c; }
+      .message, .error { border-radius: 8px; padding: 14px 16px; }
+      .message { background: #e6ffea; border: 1px solid #8fd99c; color: #1d513b; }
+      .error { background: #ffe6e6; border: 1px solid #d98f8f; color: #7d1f1f; }
+      .booking-list { width: 100%; border-collapse: collapse; }
+      .booking-list th, .booking-list td { text-align: left; padding: 12px; border-bottom: 1px solid #edf2f7; }
+      .booking-list th { background: #f1f5f9; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Seaside Hotel</h1>
+      <p>Your simple hotel booking website in Python and Flask.</p>
+    </header>
+    <main>
+      <section class="hotel-info">
+        <h2>Available Rooms</h2>
+        <div class="rooms">
+          {% for room in rooms %}
+            <div class="room">
+              <strong>{{ room.name }}</strong>
+              <div>{{ room.description }}</div>
+              <div><span>${{ room.price }}</span> per night</div>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="booking">
+        <h2>Book a Room</h2>
+        {% if message %}
+          <div class="message">{{ message }}</div>
+        {% endif %}
+        {% if error %}
+          <div class="error">{{ error }}</div>
+        {% endif %}
+        <form method="post">
+          <label>
+            Full name
+            <input type="text" name="name" value="{{ booking.name }}" required />
+          </label>
+          <label>
+            Email address
+            <input type="email" name="email" value="{{ booking.email }}" required />
+          </label>
+          <label>
+            Room type
+            <select name="room_id">
+              {% for room in rooms %}
+                <option value="{{ room.id }}" {% if booking.room_id == room.id|string %}selected{% endif %}>{{ room.name }} - ${{ room.price }}/night</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>
+            Check-in date
+            <input type="date" name="checkin" value="{{ booking.checkin }}" required />
+          </label>
+          <label>
+            Check-out date
+            <input type="date" name="checkout" value="{{ booking.checkout }}" required />
+          </label>
+          <button type="submit">Reserve Now</button>
+        </form>
+      </section>
+
+      {% if bookings %}
+      <section class="bookings">
+        <h2>Current Bookings</h2>
+        <table class="booking-list">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Room</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for booking in bookings %}
+              <tr>
+                <td>{{ booking.name }}</td>
+                <td>{{ booking.room }}</td>
+                <td>{{ booking.checkin }}</td>
+                <td>{{ booking.checkout }}</td>
+                <td>${{ booking.price }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
